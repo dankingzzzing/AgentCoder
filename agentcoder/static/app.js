@@ -28,7 +28,7 @@ function graph(value){
     const item=document.createElement("div");item.className="node";item.dataset.node=node.id;item.dataset.state=value.nodes[node.id]||"pending";
     const title=document.createElement("strong"),description=document.createElement("span"),badge=document.createElement("span");
     title.textContent=roleLabels[node.agent]||node.agent;description.textContent=roles[node.agent]||"扩展节点";
-    badge.className="node-state";badge.textContent=statuses[value.nodes[node.id]]||value.nodes[node.id];
+    badge.className="node-state";badge.textContent=statuses[item.dataset.state]||item.dataset.state;
     item.append(title,description,document.createElement("br"),badge);el("graph").append(item);
   }
   el("cycle").textContent=`修复 ${value.cycle}/${value.max_cycles} 轮`;
@@ -67,7 +67,11 @@ function showState(value,text,evidence=null){
     renderEvidence(evidence);
     el("results").hidden=false;renderMarkdown(el("report"),text);
     el("code").textContent=value.artifacts["solution.py"]||"尚未交付代码。";
-    el("tests").textContent=value.baseline_tests||"尚未交付测试。";
+    const suites = value.baseline_tests ? ["# test_solution.py\n" + value.baseline_tests] : [];
+    (value.inherited_tests || []).forEach((test, index) => {
+      suites.push("# test_inherited_" + String(index + 1).padStart(2, "0") + ".py\n" + test.source);
+    });
+    el("tests").textContent = suites.join("\n\n") || "尚未交付测试。";
     el("messages").textContent=JSON.stringify(value.messages,null,2);
     const tests=value.reviews.at(-1)?.tests;
     el("metrics").textContent=`${value.status} · ${value.mode==="demo"?"离线规则 Agent":"真实模型"} · ${value.messages.length} 条交接消息 · 测试 ${tests?.status||"未运行"}`;
@@ -144,7 +148,7 @@ async function run(resume=false){
     showState(result.state,result.report,result.evidence);
     const last=result.state.reviews.at(-1)?.tests;
     message(result.state.status==="completed"?`工作流完成，最终测试状态：${last?.status||"未运行"}。`:result.state.error||"达到修复上限，仍有未解决问题。",!["completed","cancelled"].includes(result.state.status));
-    el("results").scrollIntoView({behavior:"smooth",block:"start"});
+    el("results").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",block:"start"});
   }catch(error){message(error.name==="AbortError"?"已停止接收，已完成交付和检查点会保留。":error.message,error.name!=="AbortError");if(runId){try{const response=await fetch("/api/runs/"+runId),loaded=await response.json();if(response.ok)showState(loaded.state,loaded.report,loaded.evidence);}catch{}}}
   finally{clearInterval(clock);el("elapsed").textContent=((Date.now()-started)/1000).toFixed(1)+" 秒";clearTimeout(cancelTimer);cancelTimer=null;activeController=null;cancelRequested=false;setBusy(false);await history();}
 }
@@ -177,9 +181,28 @@ el("new-run").addEventListener("click",resetNewRun);
 el("pick-source").addEventListener("click",()=>source(true));el("read-source").addEventListener("click",()=>source(false));el("refresh-history").addEventListener("click",history);
 el("continue-run").addEventListener("click",()=>prepareIteration(runId));
 for(const id of ["source","max-cycles","allow-exec","static-only"])el(id).addEventListener("input",updateRunSummary);
-document.querySelectorAll("[data-tab]").forEach(button=>button.addEventListener("click",()=>{stopReplay();for(const id of ["report","code","tests","messages","evidence"])el(id).hidden=id!==button.dataset.tab;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b===button));}));
+document.querySelectorAll("[data-tab]").forEach(button=>button.addEventListener("click",()=>{stopReplay();for(const id of ["report","code","tests","messages","evidence"])el(id).hidden=id!==button.dataset.tab;document.querySelectorAll("[data-tab]").forEach(b=>{
+    b.classList.toggle("active", b === button);
+    b.setAttribute("aria-selected", String(b === button));
+  });}));
 el("download").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([report],{type:"text/markdown;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="agentcoder-report-"+(runId?.slice(0,8)||"run")+".md";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 (async()=>{try{const response=await fetch("/api/config"),value=await response.json();if(!response.ok)throw new Error(value.error);token=value.csrf_token;applyConfig(value);
   await setupWorkspace();await setupStudio();previewWorkflow();
   if(!value.configured){el("settings-status").textContent=value.bootstrap_error||"验证成功后开始协作，也可以使用离线演示。";openSettings();}else message("已恢复本机模型配置，可直接开始协作。");await history();
 }catch(error){message(error.message,true);}})();
+
+const tabs = Array.from(document.querySelectorAll("[data-tab]"));
+tabs.forEach((tab, index) => {
+  tab.setAttribute("role", "tab");
+  tab.setAttribute("aria-controls", tab.dataset.tab);
+  tab.setAttribute("aria-selected", String(tab.classList.contains("active")));
+  el(tab.dataset.tab).setAttribute("role", "tabpanel");
+  tab.addEventListener("keydown", event => {
+    const delta = {ArrowLeft:-1, ArrowRight:1}[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    const next = tabs[(index + delta + tabs.length) % tabs.length];
+    next.focus();
+    next.click();
+  });
+});
