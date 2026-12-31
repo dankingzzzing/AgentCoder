@@ -122,6 +122,7 @@ class WorkflowRunner:
         with ThreadPoolExecutor(max_workers=2) as pool:
             syntax = pool.submit(analyze_source, source, "solution.py")
             tests = pool.submit(execute_tests, self.store.directory(state.id),
+                                inherited_count=len(state.inherited_tests),
                                 allowed=state.allow_exec, timeout=self.test_timeout, cancelled=self.cancelled)
             static, test_result = syntax.result(), tests.result()
         self.check_cancelled()

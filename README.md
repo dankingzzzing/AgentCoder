@@ -1,14 +1,12 @@
-# AgentCoder
+# AgentCoder · 多智能体协作
 
-多智能体合作的代码审查工作流，按“编码 → 审查 → 修复”交接。三个 Agent 各自有独立角色、提示和输出协议，通过消息与共享状态交接代码、审查证据和修复结果。
+[![CI](https://github.com/dankingzzzing/AgentCoder/actions/workflows/ci.yml/badge.svg)](https://github.com/dankingzzzing/AgentCoder/actions/workflows/ci.yml)　Python 3.10+　·　仅标准库　·　Web / CLI
 
-项目：[dankingzzzing/AgentCoder](https://github.com/dankingzzzing/AgentCoder)
+输入 Python 需求、现有实现或一份单模块测试。编码、审查、修复三个 Agent 依次交接，控制器保留原始测试、每轮差异与实际验收结果。
 
-支持：网页编排并校验交接路由、逐轮源码与修复差异回放、实际测试门禁、冻结测试哈希、可复现交付包，以及十个工作流验收场景。
+[快速运行](#快速运行) · [流程图](#协作流程) · [接入模型](#配置真实模型) · [恢复运行](#状态消息和失败恢复) · [架构](DESIGN.md)
 
-网页现支持选择本地工作目录、新建 Python 文件、公开处理进度与生成草稿，并可以停止网络等待和测试子进程。网络连接不稳定时，会有限重试当前节点，并在自动兼容模式下尝试普通响应。
-
-已结束运行可以点击“继续迭代”：新运行继承该版本的源码及全部历史回归测试，填写新增要求后，编码节点补充测试，原代码先进入审查，需要修改时再交给修复节点。新旧运行各自保存记录，报告包含父运行与源码版本。
+![工作目录、流程状态与实时进度](docs/assets/web-home.png)
 
 ## 快速运行
 
@@ -25,13 +23,20 @@ python -m agentcoder serve
 
 开始前查看“代码来源”和“测试执行方式”。“新运行”从当前载入内容开始，不会自动搜索历史代码；继续开发已有版本应从最近运行或交付结果点击“继续迭代”。“仅静态审查”不执行测试；选择“执行 unittest”后才会运行可信代码。实时处理区保留关键交接步骤，响应状态原位更新。
 
-![继承上一轮代码并确认测试方式](docs/assets/continue-iteration.png)
+## 如何跟进一轮协作
 
-实际界面与过程：
+| 当前目标 | 操作 | 保留的证据 |
+| --- | --- | --- |
+| 修复原实现 | 选择工作目录并载入文件，或新建 Python 文件 | 原文件保持只读，输出进入独立运行目录 |
+| 排查失败 | 在「最近运行」按任务、状态或运行编号筛选，打开检查点 | 恢复后沿用已完成的节点 |
+| 增加新功能 | 在真实模型模式下选择「继续迭代」，只写新增要求 | 新运行继承父版本代码及全部历史测试 |
+| 对比前后版本 | 在「迭代证据」切换版本，或回放交接 | 源码差异、实际测试数与未解决的问题 |
 
-![AgentCoder 工作流界面](docs/assets/web-home.png)
+**测试如何计数**　控制器只指定本轮 `test_solution.py` 和继承清单中的测试模块。从 unittest 的 TestResult 读取运行数、跳过数。零测试或有跳过项时无法通过执行验收。报告逐轮列出测试文件，「冻结测试」页可核对继承内容。仅在信任代码时启用执行，子进程不提供操作系统级隔离。
 
-[48 秒演示视频](docs/assets/demo.mp4) · [真实模型工作流报告](docs/samples/real-workflow-report.md)
+页面跟随系统深浅色和减少动效设置。用 Tab 键聚焦结果标签，再用左右方向键切换报告、证据、代码、测试和消息。
+
+[48 秒流程演示（旧版界面）](docs/assets/demo.mp4) · [真实模型工作流报告](docs/samples/real-workflow-report.md)
 
 新一轮真实模型验证：[文本统计修复报告](docs/samples/iteration-real-report.md)，一次修复后原始 21 个测试全部通过，保留两份源码快照。
 
@@ -119,7 +124,7 @@ python -m agentcoder resume 运行ID --config .env
 
 网页点击“编排流程”，选择标准流程或带交付验收的模板，调整节点的成功 / 失败交接方向，或者编辑流程 JSON，校验后保存。编排保存在本机 `.agentcoder/workflow.json`，刷新和重启后恢复；每次运行独立保存当时的定义。非法路由、不可达节点、绕过审查、重复编码和观察节点死循环会在启动前拒绝。
 
-![网页流程编排](docs/assets/workflow-editor.png)
+[查看流程编排示例](docs/assets/workflow-editor.png)
 
 ```powershell
 python -m agentcoder demo --graph workflows/code_review.json --max-cycles 2

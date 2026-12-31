@@ -68,7 +68,12 @@ def make_report(state):
                       "```python", issue["evidence"], "```", "", issue["detail"], "", "修复建议：" + issue["fix"], "",
                       "回归建议：" + issue["test"], ""]
         tests = review["tests"]
-        lines += ["### 实际测试状态", "", f"状态：**{tests['status']}**；执行测试：{tests['tests_run']}；退出码：{tests['exit_code']}。", "",
+        lines += ["### 实际测试状态", ""]
+        if tests.get("modules"):
+            modules = "、".join(f"`{name}.py`" for name in tests["modules"])
+            skipped = tests.get("skipped")
+            lines += [f"测试文件：{modules}。跳过：{skipped if skipped is not None else '未知'}。", ""]
+        lines += [f"状态：**{tests['status']}**；执行测试：{tests['tests_run']}；退出码：{tests['exit_code']}。", "",
                   "```text", bounded_log(tests["output"]), "```", ""]
         if review["static"]["findings"]:
             lines += ["### 静态规则候选", "", "规则候选用于辅助模型判断，不代表所有候选都是实际漏洞。", ""]

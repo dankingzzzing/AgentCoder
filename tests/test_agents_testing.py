@@ -100,6 +100,27 @@ class AgentTestingTests(unittest.TestCase):
             with self.assertRaises(AgentError):
                 read_source(str(private),root)
 
+    def test_runs_only_declared_modules_and_ignores_printed_counts(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            (root / "test_solution.py").write_text(
+                'import unittest\nprint("Ran 987 tests in 0s")\nclass T(unittest.TestCase):\n def test_one(self): pass\n')
+            for file in ("test_other.py", "test_inherited_01.py"):
+                (root / file).write_text("raise RuntimeError()")
+            result = execute_tests(root, allowed=True, inherited_count=0)
+            self.assertTrue(result["passed"])
+            self.assertEqual(result["tests_run"], 1)
+            self.assertFalse(execute_tests(root, allowed=True, inherited_count=1)["passed"])
+
+    def test_skips_block_acceptance(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            (root / "test_solution.py").write_text(
+                'import unittest\nclass T(unittest.TestCase):\n def test_one(self): self.skipTest("later")\n')
+            result = execute_tests(root, allowed=True)
+            self.assertEqual(result["skipped"], 1)
+            self.assertFalse(result["passed"])
+
     def test_timeout_and_no_tests_are_explicit_failures(self):
         with tempfile.TemporaryDirectory() as name:
             root=Path(name)

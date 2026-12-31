@@ -35,20 +35,22 @@ async function prepareIteration(id){
     workflowGraph=cloneGraph(parent.graph);previewWorkflow();
     if(parent.workdir&&currentWorkspace?.path!==parent.workdir)await chooseWorkspace(false,parent.workdir);
     updateRunSummary();message("已继承上一轮代码与测试，请填写本轮新增要求；父运行不会改写。");
-    el("run-form").scrollIntoView({behavior:"smooth",block:"start"});el("iteration-request").focus({preventScroll:true});
+    el("run-form").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",block:"start"});el("iteration-request").focus({preventScroll:true});
   }catch(error){message(error.message,true);}finally{setBusy(false);}
 }
 function renderHistory(rows){
+  el("history-count").textContent = "";
   el("history").replaceChildren();
   if(!rows.length){el("history").textContent="还没有运行记录。";return;}
   for(const row of rows){
     const card=document.createElement("article");card.className="history-card";
+    card.dataset.search = [row.task, row.id, row.status, row.parent_run_id || ""].join(" ").toLowerCase();
     const view=document.createElement("button"),title=document.createElement("strong"),detail=document.createElement("span");
     view.type="button";view.className="history-view";title.textContent=row.task.slice(0,80);
     detail.textContent=`${row.status} · ${row.id.slice(0,8)} · 修复 ${row.cycle} 轮`+(row.parent_run_id?` · 继承 ${row.parent_run_id.slice(0,8)}`:"");
     view.append(title,detail);view.dataset.locked=String(Boolean(row.active));view.disabled=busy||row.active;
     view.addEventListener("click",async()=>{try{const response=await fetch("/api/runs/"+row.id),loaded=await response.json();if(!response.ok)throw new Error(loaded.error);
-      showState(loaded.state,loaded.report,loaded.evidence);message("已打开交付记录；可基于此版本继续迭代。");el("results").scrollIntoView({behavior:"smooth"});}catch(error){message(error.message,true);}});
+      showState(loaded.state,loaded.report,loaded.evidence);message("已打开交付记录；可基于此版本继续迭代。");el("results").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});}catch(error){message(error.message,true);}});
     const actions=document.createElement("div");actions.className="history-actions";
     const next=document.createElement("button");next.type="button";next.className="secondary";next.textContent="继续迭代";
     next.dataset.locked=String(Boolean(row.active)||!row.has_source||!["completed","exhausted"].includes(row.status));next.disabled=busy||next.dataset.locked==="true";
@@ -58,4 +60,17 @@ function renderHistory(rows){
     download.addEventListener("click",event=>{if(busy||row.active)event.preventDefault();});
     actions.append(next,download);card.append(view,actions);el("history").append(card);
   }
+  filterHistory();
 }
+
+function filterHistory() {
+  const term = el("history-search").value.trim().toLowerCase();
+  const cards = el("history").children;
+  let visible = 0;
+  for (const card of cards) {
+    card.hidden = !card.dataset.search.includes(term);
+    if (!card.hidden) visible++;
+  }
+  el("history-count").textContent = cards.length ? "显示 " + visible + " / " + cards.length + " 条记录" : "";
+}
+document.getElementById("history-search").addEventListener("input", filterHistory);
