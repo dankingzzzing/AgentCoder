@@ -14,8 +14,15 @@ def bounded_log(output):
     return "\n".join(lines)
 
 
-def make_report(state):
+def review_outputs(state):
+    """Derive the human and machine views from the same revision comparison."""
     evidence = build_evidence(state)
+    return {"report": make_report(state, evidence=evidence), "evidence": evidence}
+
+
+def make_report(state, *, evidence=None):
+    if evidence is None:
+        evidence = build_evidence(state)
     modes = {"demo": "离线教学演示（规则 Agent，未调用 LLM）", "llm": "真实模型多 Agent 协作"}
     conclusions = {"verified": "验收通过：最终代码通过实际回归测试，原始测试保持不变。",
                    "unverified": "流程完成，尚未获得实际测试通过的验收结论。",

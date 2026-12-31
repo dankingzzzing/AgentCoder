@@ -9,6 +9,7 @@ let activeController=null,cancelRequested=false,cancelTimer=null;
 function message(text,error=false){el("status").textContent=text;el("status").classList.toggle("error",error);}
 function setBusy(value){
   busy=value;
+  if (!value) el("current-role").hidden = true;
   for(const id of ["run","new-run","pick-source","read-source","scenario","example","max-cycles","allow-exec","static-only","resume","continue-run","settings","edit-workflow","use-workspace","pick-workspace","known-workspaces","create-file"])el(id).disabled=value||(id==="run"&&!config?.configured);
   for(const id of ["source","source-path","workspace-path","new-filename","new-file-content"])el(id).readOnly=value;
   el("task").readOnly=value||Boolean(iterationBase)||config?.mode==="demo";el("iteration-request").readOnly=value;
@@ -37,17 +38,21 @@ function updateNode(id,status){
   const node=[...el("graph").children].find(n=>n.dataset.node===id);
   if(node){node.dataset.state=status;node.querySelector(".node-state").textContent=statuses[status]||status;}
 }
-function appendEvent(event){
+function appendEvent(event, buffer=null){
   if(event.seq<=lastSeq)return;lastSeq=event.seq;
   el("stage").textContent=event.message;
   if(event.kind==="model_progress")el("model-progress").textContent=`请求 ${event.data.attempt||1} · ${event.data.transport==="buffered"?"普通响应":"流式响应"} · ${event.data.signals||0} 次响应信号 · ${event.data.public_chars||0} 个公开交付字符`;
-  if(event.kind==="node_start")updateNode(event.agent,"running");
+  if (event.kind === "node_start") {
+    updateNode(event.agent, "running");
+    el("current-role").hidden = !busy;
+    el("current-role").textContent = (roleLabels[event.agent] || event.agent) + " · 修复 " + event.cycle + " 轮";
+  }
   if(event.kind==="node_done")updateNode(event.agent,"completed");
   if(event.kind==="workflow_error")updateNode(event.agent,"failed");
   if(event.kind==="workflow_cancelled")updateNode(event.agent,"pending");
   el("cycle").textContent=`修复 ${event.cycle}/${state?.max_cycles||3} 轮`;
   if(["activity","model_progress"].includes(event.kind))return;
-  const trace=el("trace"),follow=trace.scrollHeight-trace.scrollTop-trace.clientHeight<40;
+  const trace=buffer || el("trace"),follow=!buffer && trace.scrollHeight-trace.scrollTop-trace.clientHeight<40;
   const item=document.createElement("li"),badge=document.createElement("span"),body=document.createElement("div"),title=document.createElement("strong"),detail=document.createElement("span");
   badge.className="trace-index";badge.textContent=String(++visibleStep).padStart(2,"0");
   title.textContent=roleLabels[event.agent]||event.agent||"工作流";detail.textContent=event.message;
@@ -59,7 +64,11 @@ function appendEvent(event){
 function showState(value,text,evidence=null){
   state=value;runId=value.id;report=text||report;
   graph(value);el("trace").replaceChildren();lastSeq=0;visibleStep=0;
-  value.events.forEach(appendEvent);
+  // Replay into a detached list to avoid a layout pass for every saved event.
+  const list = el("trace"), buffer = document.createDocumentFragment();
+  value.events.forEach(event => appendEvent(event, buffer));
+  list.replaceChildren(buffer);
+  list.scrollTop = list.scrollHeight;
   showDrafts({drafts:value.drafts,summary:value.progress?.summary,progress:value.progress,status:value.status});
   el("resume").hidden=busy||!(["failed","cancelled","running"].includes(value.status));
   el("continue-run").hidden=busy||!value.artifacts["solution.py"]||!["completed","exhausted"].includes(value.status);
@@ -144,6 +153,7 @@ async function run(resume=false){
     const payload={task:iterationBase?el("iteration-request").value:el("task").value,max_cycles:Number(el("max-cycles").value),allow_exec:el("allow-exec").checked,graph:workflowGraph,workspace_id:currentWorkspace?.id};
     if(iterationBase)payload.parent_run_id=iterationBase.id;
     else Object.assign(payload,{initial_source:config.mode==="demo"?"":el("source").value,scenario:el("scenario").value,example:el("example").value});
+    if (matchMedia("(max-width:800px)").matches) el("cancel").scrollIntoView({block:"start"});
     const result=await frames(resume?"/api/resume":iterationBase?"/api/continue":"/api/run",resume?{id:runId}:payload);
     showState(result.state,result.report,result.evidence);
     const last=result.state.reviews.at(-1)?.tests;

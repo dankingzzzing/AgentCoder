@@ -64,6 +64,7 @@ def execute_tests(directory: Path, *, allowed=False, timeout=10, cancelled=None,
         process.wait(timeout=5)
         output.seek(0)
         text = re.sub(r"\r+\n", "\n", output.read(65537).decode("utf-8", errors="replace"))
+        text = text.replace(str(directory.resolve()), ".").replace(str(Path.home()), "~")
         if not reason and len(text) > 65536:
             reason = "output_limit"
         try:

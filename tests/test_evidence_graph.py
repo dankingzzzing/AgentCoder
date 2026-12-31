@@ -33,6 +33,18 @@ class EvidenceGraphTests(unittest.TestCase):
     def registry(self, review=None):
         return AgentRegistry().register("coding", CodingAgent()).register("review", review or ReviewAgent()).register("repair", RepairAgent())
 
+    def test_bundle_uses_one_evidence_snapshot_and_omits_local_directory(self):
+        from unittest.mock import patch
+        state = self.state(workdir=str(self.root))
+        state = WorkflowRunner(self.store).run(state)
+        with patch("agentcoder.report.build_evidence", wraps=build_evidence) as compare:
+            bundle = make_bundle(state)
+            compare.assert_called_once()
+        with ZipFile(io.BytesIO(bundle)) as archive:
+            self.assertNotIn("workdir", json.loads(archive.read("state.json")))
+            self.assertEqual(archive.read("report.md").decode(), make_report(state))
+            self.assertEqual(json.loads(archive.read("evidence.json")), build_evidence(state))
+
     def test_each_teaching_task_runs_real_tests_and_keeps_every_revision(self):
         for example in CASES:
             with self.subTest(example=example):

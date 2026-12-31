@@ -13,13 +13,12 @@ from . import demo
 from .cli import configuration
 from .errors import AgentError, ProviderError
 from .delivery import make_bundle
-from .evidence import build_evidence
 from .fixtures import catalog, get_case
 from .graph import GraphStore, BUILTIN_KINDS, default_graph, audited_graph, validate_graph
 from .file_picker import pick_local_path
 from .inputs import read_source
 from .providers import LLMProvider
-from .report import make_report
+from .report import review_outputs
 from .settings_store import SettingsStore
 from .state import RunStore, WorkflowState
 from .workflow import WorkflowRunner
@@ -117,8 +116,7 @@ def create_server(root: Path, *, port=8767, config_file=None):
                         if running:
                             return self.send(409, {"error": "该运行正在执行，请等待保存交付结果。"})
                         return self.send(200, make_bundle(state), "application/zip", f"agentcoder-{state.id[:8]}.zip")
-                    return self.send(200, {"state": state.public(), "report": make_report(state),
-                        "evidence": build_evidence(state), "active": running})
+                    return self.send(200, {"state": state.public(), **review_outputs(state), "active": running})
                 except AgentError as exc:
                     return self.send(404, {"error": str(exc)})
             routes = {"/": ("index.html", "text/html; charset=utf-8"), "/app.js": ("app.js", "text/javascript; charset=utf-8"),
@@ -213,7 +211,7 @@ def create_server(root: Path, *, port=8767, config_file=None):
                 runner = WorkflowRunner(run_store, provider=provider, test_timeout=config.test_timeout,
                                         on_event=lambda event: frame("event", event), on_preview=lambda value: frame("preview", value), cancelled=cancelled)
                 result = runner.run(state)
-                frame("result", {"state": result.public(), "report": make_report(result), "evidence": build_evidence(result)})
+                frame("result", {"state": result.public(), **review_outputs(result)})
             except (BrokenPipeError, ConnectionResetError):
                 cancelled.set()
                 if state.status in {"created", "running"}:
@@ -221,8 +219,9 @@ def create_server(root: Path, *, port=8767, config_file=None):
                     if state.phase in state.nodes:
                         state.nodes[state.phase] = "pending"
                     run_store.save(state)
-                    run_store.write(state.id, "report.md", make_report(state))
-                    run_store.write(state.id, "evidence.json", json.dumps(build_evidence(state),ensure_ascii=False,indent=2))
+                    views = review_outputs(state)
+                    run_store.write(state.id, "report.md", views["report"])
+                    run_store.write(state.id, "evidence.json", json.dumps(views["evidence"],ensure_ascii=False,indent=2))
                 return
             finally:
                 with lock:
