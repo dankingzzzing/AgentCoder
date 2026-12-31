@@ -11,4 +11,13 @@
 
 ![继续迭代的输入](assets/continue-iteration.png)
 
-[48 秒浏览器演示](assets/demo.mp4) 展示离线教学任务、流程编排与版本回放。测试方法见 [VALIDATION.md](VALIDATION.md)，源码与设计见 [DESIGN.md](../DESIGN.md)。
+[44 秒浏览器演示](assets/demo.mp4) 节选真实模型运行的关键画面，压缩网络等待和页面切换。工作目录使用展示别名，模型配置、桌面与音频未录入。查看[同次验收报告](live-review.md)。
+
+复现时载入以下实现，要求空列表返回 `0.0`，非空数值列表返回算术平均值。选择执行可信测试，核对首轮失败与复审结果。模型每次生成的测试数可能不同。
+
+```python
+def average(values):
+    return sum(values) / len(values)
+```
+
+测试方法见 [VALIDATION.md](VALIDATION.md)，源码与设计见 [DESIGN.md](../DESIGN.md)。

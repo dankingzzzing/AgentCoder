@@ -226,7 +226,7 @@ test_underscore_is_separator (test_solution.TestWordCounts.test_underscore_is_se
 FAIL: test_casefold_expansion (test_solution.TestWordCounts.test_casefold_expansion)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\3dd350c3465144a2a3b82988680064b9\test_solution.py", line 19, in test_casefold_expansion
+  File "./test_solution.py", line 19, in test_casefold_expansion
     self.assertEqual(word_counts("Straße STRASSE"), {"strasse": 2})
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: {'Straße': 1, 'STRASSE': 1} != {'strasse': 2}
@@ -237,7 +237,7 @@ AssertionError: {'Straße': 1, 'STRASSE': 1} != {'strasse': 2}
 FAIL: test_consecutive_punctuation (test_solution.TestWordCounts.test_consecutive_punctuation)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\3dd350c3465144a2a3b82988680064b9\test_solution.py", line 25, in test_consecutive_punctuation
+  File "./test_solution.py", line 25, in test_consecutive_punctuation
     self.assertEqual(word_counts("a...b"), {"a": 1, "b": 1})
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: {'a...b': 1} != {'a': 1, 'b': 1}
@@ -248,7 +248,7 @@ AssertionError: {'a...b': 1} != {'a': 1, 'b': 1}
 FAIL: test_mixed_separators (test_solution.TestWordCounts.test_mixed_separators)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\3dd350c3465144a2a3b82988680064b9\test_solution.py", line 32, in test_mixed_separators
+  File "./test_solution.py", line 32, in test_mixed_separators
     self.assertEqual(
     ~~~~~~~~~~~~~~~~^
         word_counts("a-b.c,d;e"),
@@ -265,7 +265,7 @@ AssertionError: {'a-b.c,d;e': 1} != {'a': 1, 'b': 1, 'c': 1, 'd': 1, 'e': 1}
 FAIL: test_only_punctuation (test_solution.TestWordCounts.test_only_punctuation)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\3dd350c3465144a2a3b82988680064b9\test_solution.py", line 10, in test_only_punctuation
+  File "./test_solution.py", line 10, in test_only_punctuation
     self.assertEqual(word_counts("!!!, ..."), {})
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: {'!!!,': 1, '...': 1} != {}
@@ -276,7 +276,7 @@ AssertionError: {'!!!,': 1, '...': 1} != {}
 FAIL: test_punctuation_separates_words (test_solution.TestWordCounts.test_punctuation_separates_words)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\3dd350c3465144a2a3b82988680064b9\test_solution.py", line 22, in test_punctuation_separates_words
+  File "./test_solution.py", line 22, in test_punctuation_separates_words
     self.assertEqual(word_counts("Hello, world!"), {"hello": 1, "world": 1})
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: {'Hello,': 1, 'world!': 1} != {'hello': 1, 'world': 1}
@@ -291,7 +291,7 @@ AssertionError: {'Hello,': 1, 'world!': 1} != {'hello': 1, 'world': 1}
 FAIL: test_underscore_is_separator (test_solution.TestWordCounts.test_underscore_is_separator)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\3dd350c3465144a2a3b82988680064b9\test_solution.py", line 28, in test_underscore_is_separator
+  File "./test_solution.py", line 28, in test_underscore_is_separator
     self.assertEqual(word_counts("foo_bar baz"), {"foo": 1, "bar": 1, "baz": 1})
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: {'foo_bar': 1, 'baz': 1} != {'foo': 1, 'bar': 1, 'baz': 1}
@@ -302,7 +302,7 @@ AssertionError: {'foo_bar': 1, 'baz': 1} != {'foo': 1, 'bar': 1, 'baz': 1}
 FAIL: test_unicode_words (test_solution.TestWordCounts.test_unicode_words)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\3dd350c3465144a2a3b82988680064b9\test_solution.py", line 38, in test_unicode_words
+  File "./test_solution.py", line 38, in test_unicode_words
     self.assertEqual(word_counts("café Café"), {"café": 2})
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: {'café': 1, 'Café': 1} != {'café': 2}

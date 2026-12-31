@@ -8,6 +8,14 @@
 
 ![工作目录、流程状态与实时进度](docs/assets/web-home.png)
 
+## 真实模型演示
+
+[观看 44 秒演示](docs/assets/demo.mp4) · [查看同次验收报告](docs/live-review.md) · [复现步骤](docs/DEMO.md)
+
+`deepseek-v4.1-flash-1017` 处理一个空列表会触发除零错误的平均值函数。编码节点保留原实现并生成 19 项测试。首轮审查发现 1 个问题，修复节点增加空列表分支，复审时同一组 19 项测试全部通过。下载交付包后，独立目录复跑也通过 19 项。
+
+实时面板显示当前角色与修复轮次。历史事件批量绘制，减少逐条布局。每次生成报告与证据时共用一份版本比较结果。下载包的状态文件省略本机工作目录，分享前仍应检查输入与代码。
+
 ## 快速运行
 
 需要 Python 3.10 或以上，应用仅使用标准库，不需要模型 SDK、LangChain 或 Web 框架。从项目根目录运行：
@@ -36,9 +44,9 @@ python -m agentcoder serve
 
 页面跟随系统深浅色和减少动效设置。用 Tab 键聚焦结果标签，再用左右方向键切换报告、证据、代码、测试和消息。
 
-[48 秒流程演示（旧版界面）](docs/assets/demo.mp4) · [真实模型工作流报告](docs/samples/real-workflow-report.md)
+[早期真实模型工作流报告](docs/samples/real-workflow-report.md)
 
-新一轮真实模型验证：[文本统计修复报告](docs/samples/iteration-real-report.md)，一次修复后原始 21 个测试全部通过，保留两份源码快照。
+另一组真实模型验证：[文本统计修复报告](docs/samples/iteration-real-report.md)，一次修复后原始 21 个测试全部通过，保留两份源码快照。
 
 ![逐轮代码与测试证据](docs/assets/iteration-evidence.png)
 

@@ -170,13 +170,13 @@ ERROR: test_empty_sequence_returns_zero (test_solution.AverageTests.test_empty_s
 
 Traceback (most recent call last):
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 40, in test_empty_sequence_returns_zero
+  File "./test_solution.py", line 40, in test_empty_sequence_returns_zero
 
     self.assertEqual(average([]), 0.0)
 
                      ~~~~~~~^^^^
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\solution.py", line 3, in average
+  File "./solution.py", line 3, in average
 
     return sum(values) / len(values)
 
@@ -194,13 +194,13 @@ ERROR: test_reject_boolean_false (test_solution.ParseScoreTests.test_reject_bool
 
 Traceback (most recent call last):
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 105, in test_reject_boolean_false
+  File "./test_solution.py", line 105, in test_reject_boolean_false
 
     parse_score("false")
 
     ~~~~~~~~~~~^^^^^^^^^
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\solution.py", line 12, in parse_score
+  File "./solution.py", line 12, in parse_score
 
     return eval(raw)
 
@@ -218,13 +218,13 @@ ERROR: test_reject_boolean_true (test_solution.ParseScoreTests.test_reject_boole
 
 Traceback (most recent call last):
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 101, in test_reject_boolean_true
+  File "./test_solution.py", line 101, in test_reject_boolean_true
 
     parse_score("true")
 
     ~~~~~~~~~~~^^^^^^^^
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\solution.py", line 12, in parse_score
+  File "./solution.py", line 12, in parse_score
 
     return eval(raw)
 
@@ -242,13 +242,13 @@ ERROR: test_reject_empty (test_solution.ParseScoreTests.test_reject_empty)
 
 Traceback (most recent call last):
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 121, in test_reject_empty
+  File "./test_solution.py", line 121, in test_reject_empty
 
     parse_score("")
 
     ~~~~~~~~~~~^^^^
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\solution.py", line 12, in parse_score
+  File "./solution.py", line 12, in parse_score
 
     return eval(raw)
 
@@ -268,13 +268,13 @@ ERROR: test_reject_null (test_solution.ParseScoreTests.test_reject_null)
 
 Traceback (most recent call last):
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 117, in test_reject_null
+  File "./test_solution.py", line 117, in test_reject_null
 
     parse_score("null")
 
     ~~~~~~~~~~~^^^^^^^^
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\solution.py", line 12, in parse_score
+  File "./solution.py", line 12, in parse_score
 
     return eval(raw)
 
@@ -292,7 +292,7 @@ FAIL: test_independent_calls_have_independent_lists (test_solution.AddTagTests.t
 
 Traceback (most recent call last):
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 49, in test_independent_calls_have_independent_lists
+  File "./test_solution.py", line 49, in test_independent_calls_have_independent_lists
 
     self.assertEqual(first, ["one"])
 
@@ -324,7 +324,7 @@ FAIL: test_many_independent_calls (test_solution.AddTagTests.test_many_independe
 
 Traceback (most recent call last):
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 57, in test_many_independent_calls
+  File "./test_solution.py", line 57, in test_many_independent_calls
 
     self.assertEqual(first, ["a"])
 
@@ -364,7 +364,7 @@ FAIL: test_returns_new_list_when_no_arg (test_solution.AddTagTests.test_returns_
 
 Traceback (most recent call last):
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 63, in test_returns_new_list_when_no_arg
+  File "./test_solution.py", line 63, in test_returns_new_list_when_no_arg
 
     self.assertEqual(result, ["x"])
 
@@ -404,7 +404,7 @@ FAIL: test_empty_string_raises (test_solution.LoadScoreTests.test_empty_string_r
 
 Traceback (most recent call last):
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 152, in test_empty_string_raises
+  File "./test_solution.py", line 152, in test_empty_string_raises
 
     with self.assertRaises(ValueError):
 
@@ -422,7 +422,7 @@ FAIL: test_expression_raises (test_solution.LoadScoreTests.test_expression_raise
 
 Traceback (most recent call last):
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 148, in test_expression_raises
+  File "./test_solution.py", line 148, in test_expression_raises
 
     with self.assertRaises(ValueError):
 
@@ -440,7 +440,7 @@ FAIL: test_float_string_raises (test_solution.LoadScoreTests.test_float_string_r
 
 Traceback (most recent call last):
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 144, in test_float_string_raises
+  File "./test_solution.py", line 144, in test_float_string_raises
 
     with self.assertRaises(ValueError):
 
@@ -458,7 +458,7 @@ FAIL: test_invalid_text_raises (test_solution.LoadScoreTests.test_invalid_text_r
 
 Traceback (most recent call last):
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 140, in test_invalid_text_raises
+  File "./test_solution.py", line 140, in test_invalid_text_raises
 
     with self.assertRaises(ValueError):
 
@@ -476,7 +476,7 @@ FAIL: test_non_string_raises (test_solution.LoadScoreTests.test_non_string_raise
 
 Traceback (most recent call last):
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 156, in test_non_string_raises
+  File "./test_solution.py", line 156, in test_non_string_raises
 
     with self.assertRaises(ValueError):
 
@@ -494,7 +494,7 @@ FAIL: test_reject_expression (test_solution.ParseScoreTests.test_reject_expressi
 
 Traceback (most recent call last):
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 96, in test_reject_expression
+  File "./test_solution.py", line 96, in test_reject_expression
 
     with self.assertRaises(ValueError):
 
@@ -512,7 +512,7 @@ FAIL: test_reject_json_string (test_solution.ParseScoreTests.test_reject_json_st
 
 Traceback (most recent call last):
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 112, in test_reject_json_string
+  File "./test_solution.py", line 112, in test_reject_json_string
 
     with self.assertRaises(ValueError):
 
@@ -530,7 +530,7 @@ FAIL: test_reject_python_boolean (test_solution.ParseScoreTests.test_reject_pyth
 
 Traceback (most recent call last):
 
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 108, in test_reject_python_boolean
+  File "./test_solution.py", line 108, in test_reject_python_boolean
 
     with self.assertRaises(ValueError):
 
@@ -620,10 +620,10 @@ test_reject_python_boolean (test_solution.ParseScoreTests.test_reject_python_boo
 ERROR: test_exponent_number (test_solution.ParseScoreTests.test_exponent_number)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 93, in test_exponent_number
+  File "./test_solution.py", line 93, in test_exponent_number
     self.assertEqual(parse_score("1e3"), 1000.0)
                      ~~~~~~~~~~~^^^^^^^
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\solution.py", line 32, in parse_score
+  File "./solution.py", line 32, in parse_score
     result = json.loads(raw)
              ^^^^
 NameError: name 'json' is not defined. Did you forget to import 'json'?
@@ -632,10 +632,10 @@ NameError: name 'json' is not defined. Did you forget to import 'json'?
 ERROR: test_float (test_solution.ParseScoreTests.test_float)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 87, in test_float
+  File "./test_solution.py", line 87, in test_float
     self.assertEqual(parse_score("3.5"), 3.5)
                      ~~~~~~~~~~~^^^^^^^
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\solution.py", line 32, in parse_score
+  File "./solution.py", line 32, in parse_score
     result = json.loads(raw)
              ^^^^
 NameError: name 'json' is not defined. Did you forget to import 'json'?
@@ -644,10 +644,10 @@ NameError: name 'json' is not defined. Did you forget to import 'json'?
 ERROR: test_integer (test_solution.ParseScoreTests.test_integer)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 81, in test_integer
+  File "./test_solution.py", line 81, in test_integer
     self.assertEqual(parse_score("42"), 42)
                      ~~~~~~~~~~~^^^^^^
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\solution.py", line 32, in parse_score
+  File "./solution.py", line 32, in parse_score
     result = json.loads(raw)
              ^^^^
 NameError: name 'json' is not defined. Did you forget to import 'json'?
@@ -656,10 +656,10 @@ NameError: name 'json' is not defined. Did you forget to import 'json'?
 ERROR: test_negative_float (test_solution.ParseScoreTests.test_negative_float)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 90, in test_negative_float
+  File "./test_solution.py", line 90, in test_negative_float
     self.assertEqual(parse_score("-0.25"), -0.25)
                      ~~~~~~~~~~~^^^^^^^^^
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\solution.py", line 32, in parse_score
+  File "./solution.py", line 32, in parse_score
     result = json.loads(raw)
              ^^^^
 NameError: name 'json' is not defined. Did you forget to import 'json'?
@@ -668,10 +668,10 @@ NameError: name 'json' is not defined. Did you forget to import 'json'?
 ERROR: test_negative_integer (test_solution.ParseScoreTests.test_negative_integer)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 84, in test_negative_integer
+  File "./test_solution.py", line 84, in test_negative_integer
     self.assertEqual(parse_score("-7"), -7)
                      ~~~~~~~~~~~^^^^^^
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\solution.py", line 32, in parse_score
+  File "./solution.py", line 32, in parse_score
     result = json.loads(raw)
              ^^^^
 NameError: name 'json' is not defined. Did you forget to import 'json'?
@@ -680,10 +680,10 @@ NameError: name 'json' is not defined. Did you forget to import 'json'?
 ERROR: test_reject_boolean_false (test_solution.ParseScoreTests.test_reject_boolean_false)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 105, in test_reject_boolean_false
+  File "./test_solution.py", line 105, in test_reject_boolean_false
     parse_score("false")
     ~~~~~~~~~~~^^^^^^^^^
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\solution.py", line 32, in parse_score
+  File "./solution.py", line 32, in parse_score
     result = json.loads(raw)
              ^^^^
 NameError: name 'json' is not defined. Did you forget to import 'json'?
@@ -692,10 +692,10 @@ NameError: name 'json' is not defined. Did you forget to import 'json'?
 ERROR: test_reject_boolean_true (test_solution.ParseScoreTests.test_reject_boolean_true)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 101, in test_reject_boolean_true
+  File "./test_solution.py", line 101, in test_reject_boolean_true
     parse_score("true")
     ~~~~~~~~~~~^^^^^^^^
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\solution.py", line 32, in parse_score
+  File "./solution.py", line 32, in parse_score
     result = json.loads(raw)
              ^^^^
 NameError: name 'json' is not defined. Did you forget to import 'json'?
@@ -704,10 +704,10 @@ NameError: name 'json' is not defined. Did you forget to import 'json'?
 ERROR: test_reject_empty (test_solution.ParseScoreTests.test_reject_empty)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 121, in test_reject_empty
+  File "./test_solution.py", line 121, in test_reject_empty
     parse_score("")
     ~~~~~~~~~~~^^^^
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\solution.py", line 32, in parse_score
+  File "./solution.py", line 32, in parse_score
     result = json.loads(raw)
              ^^^^
 NameError: name 'json' is not defined. Did you forget to import 'json'?
@@ -716,10 +716,10 @@ NameError: name 'json' is not defined. Did you forget to import 'json'?
 ERROR: test_reject_expression (test_solution.ParseScoreTests.test_reject_expression)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 97, in test_reject_expression
+  File "./test_solution.py", line 97, in test_reject_expression
     parse_score("1 + 2")
     ~~~~~~~~~~~^^^^^^^^^
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\solution.py", line 32, in parse_score
+  File "./solution.py", line 32, in parse_score
     result = json.loads(raw)
              ^^^^
 NameError: name 'json' is not defined. Did you forget to import 'json'?
@@ -728,10 +728,10 @@ NameError: name 'json' is not defined. Did you forget to import 'json'?
 ERROR: test_reject_json_string (test_solution.ParseScoreTests.test_reject_json_string)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 113, in test_reject_json_string
+  File "./test_solution.py", line 113, in test_reject_json_string
     parse_score('"not a number"')
     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\solution.py", line 32, in parse_score
+  File "./solution.py", line 32, in parse_score
     result = json.loads(raw)
              ^^^^
 NameError: name 'json' is not defined. Did you forget to import 'json'?
@@ -740,10 +740,10 @@ NameError: name 'json' is not defined. Did you forget to import 'json'?
 ERROR: test_reject_null (test_solution.ParseScoreTests.test_reject_null)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 117, in test_reject_null
+  File "./test_solution.py", line 117, in test_reject_null
     parse_score("null")
     ~~~~~~~~~~~^^^^^^^^
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\solution.py", line 32, in parse_score
+  File "./solution.py", line 32, in parse_score
     result = json.loads(raw)
              ^^^^
 NameError: name 'json' is not defined. Did you forget to import 'json'?
@@ -752,10 +752,10 @@ NameError: name 'json' is not defined. Did you forget to import 'json'?
 ERROR: test_reject_python_boolean (test_solution.ParseScoreTests.test_reject_python_boolean)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\test_solution.py", line 109, in test_reject_python_boolean
+  File "./test_solution.py", line 109, in test_reject_python_boolean
     parse_score("True")
     ~~~~~~~~~~~^^^^^^^^
-  File "D:\软件开发agent设计\homework2\.agentcoder\runs\bcf4cefee66f4f70bda262e2ef7ff012\solution.py", line 32, in parse_score
+  File "./solution.py", line 32, in parse_score
     result = json.loads(raw)
              ^^^^
 NameError: name 'json' is not defined. Did you forget to import 'json'?

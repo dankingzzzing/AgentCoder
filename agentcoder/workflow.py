@@ -10,11 +10,11 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from .agents import CodingAgent, RepairAgent, ReviewAgent, DeliveryAudit
-from .evidence import build_evidence, record_revision
+from .evidence import record_revision
 from .analysis import analyze_source
 from .errors import AgentError, Cancelled
 from .graph import validate_graph
-from .report import make_report
+from .report import review_outputs
 from .state import RunStore, timestamp
 from .testing import execute_tests
 from .inputs import normalize_test_input
@@ -229,8 +229,9 @@ class WorkflowRunner:
                 if state.phase in state.nodes:
                     state.nodes[state.phase] = "pending"
             self.store.save(state)
-            self.store.write(state.id, "report.md", make_report(state))
-            self.store.write(state.id, "evidence.json", json.dumps(build_evidence(state), ensure_ascii=False, indent=2))
+            views = review_outputs(state)
+            self.store.write(state.id, "report.md", views["report"])
+            self.store.write(state.id, "evidence.json", json.dumps(views["evidence"], ensure_ascii=False, indent=2))
             raise
         except Exception as exc:
             state.status = "cancelled" if isinstance(exc, Cancelled) else "failed"
@@ -241,6 +242,7 @@ class WorkflowRunner:
                 state.nodes[state.phase] = "pending" if isinstance(exc, Cancelled) else "failed"
             self.emit("workflow_cancelled" if isinstance(exc, Cancelled) else "workflow_error", state.error, agent=state.phase, data={"error_code": state.error_code})
         self.store.save(state)
-        self.store.write(state.id, "report.md", make_report(state))
-        self.store.write(state.id, "evidence.json", json.dumps(build_evidence(state), ensure_ascii=False, indent=2))
+        views = review_outputs(state)
+        self.store.write(state.id, "report.md", views["report"])
+        self.store.write(state.id, "evidence.json", json.dumps(views["evidence"], ensure_ascii=False, indent=2))
         return state
