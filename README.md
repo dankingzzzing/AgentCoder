@@ -1,5 +1,9 @@
 # AgentCoder · 多智能体协作
 
+**[观看连续实操录屏 · 59 秒](Demo.mp4)**　·　[字幕精华版](docs/assets/demo.mp4)
+
+输入平均值函数和需求、启用 unittest、逐轮检查修复差异，最后下载交付包。这次运行生成了 7 项测试，修复后全部通过。 橙色圆点标示鼠标操作。连续录屏保留真实模型等待时间，隐藏本机路径，无音轨。解压后可直接播放根目录的 Demo.mp4。
+
 [![CI](https://github.com/dankingzzzing/AgentCoder/actions/workflows/ci.yml/badge.svg)](https://github.com/dankingzzzing/AgentCoder/actions/workflows/ci.yml)　Python 3.10+　·　仅标准库　·　Web / CLI
 
 输入 Python 需求、现有实现或一份单模块测试。编码、审查、修复三个 Agent 依次交接，控制器保留原始测试、每轮差异与实际验收结果。
@@ -8,7 +12,7 @@
 
 ![工作目录、流程状态与实时进度](docs/assets/web-home.png)
 
-## 真实模型演示
+## 字幕精华版与对应报告
 
 [观看 44 秒演示](docs/assets/demo.mp4) · [查看同次验收报告](docs/live-review.md) · [复现步骤](docs/DEMO.md)
 
